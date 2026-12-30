@@ -1,0 +1,51 @@
+{
+  "title": "B2B Tech Stack, MoR Compliance & Contact Intel Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Target Domains or URLs",
+      "type": "array",
+      "description": "List of company domains or URLs to inspect (bare domains default to https://; explicit http:// URLs are preserved).",
+      "editor": "stringList",
+      "default": [
+        "https://xiaofuqi.me"
+      ]
+    },
+    "probeStandardPaths": {
+      "title": "Probe Standard Compliance Paths",
+      "type": "boolean",
+      "description": "Probe /contact, /terms, /privacy, /refund, /.well-known/security.txt, and /llms.txt if not already discovered on homepage",
+      "editor": "checkbox",
+      "default": true
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "Check each target origin's robots.txt before fetching homepage or probing standard compliance paths.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "Maximum number of domains scanned in parallel (1 to 10).",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in milliseconds.",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 60000,
+      "default": 15000
+    }
+  },
+  "required": [
+    "domains"
+  ]
+}

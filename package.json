@@ -1,0 +1,13 @@
+{
+  "name": "b2b-domain-tech-compliance-intel",
+  "version": "1.0.0",
+  "description": "Batch-enriches company domains with 40+ tech stack fingerprints, MoR onboarding readiness scores (0-100), and public business contacts.",
+  "type": "module",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
