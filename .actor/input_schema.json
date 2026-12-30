@@ -9,7 +9,8 @@
       "type": "string",
       "description": "Target website root URL to audit (http or https). The Actor checks /robots.txt, /llms.txt, /llms-full.txt, /sitemap.xml, the homepage, and sampled sitemap pages.",
       "editor": "textfield",
-      "default": "https://xiaofuqi.me/"
+      "default": "https://xiaofuqi.me/",
+      "prefill": "https://xiaofuqi.me/"
     },
     "maxSamplePages": {
       "title": "Max Sample Pages",
