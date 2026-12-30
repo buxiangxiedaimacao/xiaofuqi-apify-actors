@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "title": "VaultPrompt RAG Markdown & PII-Safe Crawler Input",
+  "type": "object",
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "Seed HTTP/HTTPS URLs to begin crawling (supports plain strings or { url } objects).",
+      "editor": "stringList",
+      "default": [
+        "https://xiaofuqi.me/"
+      ],
+      "prefill": [
+        "https://xiaofuqi.me/"
+      ]
+    },
+    "useSitemap": {
+      "title": "Use Sitemap Discovery",
+      "type": "boolean",
+      "description": "When enabled, inspects robots.txt Sitemap directives and /sitemap.xml on start origins to enqueue URLs before BFS crawling.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxPages": {
+      "title": "Max Pages",
+      "type": "integer",
+      "description": "Maximum number of pages to fetch and push to the dataset.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 10
+    },
+    "maxDepth": {
+      "title": "Max Crawl Depth",
+      "type": "integer",
+      "description": "Maximum BFS link depth starting from seed URLs (0 crawls only the seed URLs).",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 6,
+      "default": 2
+    },
+    "sameHostnameOnly": {
+      "title": "Same Hostname Only",
+      "type": "boolean",
+      "description": "Restrict discovered links and sitemap URLs to hostnames listed in startUrls.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "Fetch and enforce target-origin robots.txt rules (RFC 9309 longest-prefix matching) before downloading each page.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "chunkSizeChars": {
+      "title": "Chunk Size (Characters)",
+      "type": "integer",
+      "description": "Target maximum character length for each overlapping RAG chunk.",
+      "editor": "number",
+      "minimum": 200,
+      "maximum": 8000,
+      "default": 1600
+    },
+    "chunkOverlapChars": {
+      "title": "Chunk Overlap (Characters)",
+      "type": "integer",
+      "description": "Trailing character overlap carried between consecutive chunks within the same heading section.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "default": 200
+    },
+    "redactPii": {
+      "title": "Redact PII & Secrets",
+      "type": "boolean",
+      "description": "Run local SafeMask sanitization over titles, descriptions, Markdown, and chunks before storing dataset records.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "piiLang": {
+      "title": "Redaction Placeholder Language",
+      "type": "string",
+      "description": "Language used for generated redaction placeholders.",
+      "editor": "select",
+      "enum": [
+        "en",
+        "zh"
+      ],
+      "enumTitles": [
+        "English ([EMAIL_01], [SECRET_01])",
+        "Chinese ([邮箱_01], [密钥_01])"
+      ],
+      "default": "en"
+    },
+    "customRedactTerms": {
+      "title": "Custom Redaction Terms",
+      "type": "array",
+      "description": "Additional literal words, internal codenames, or client identifiers to mask as [CUSTOM_xx] / [自定义_xx].",
+      "editor": "stringList",
+      "default": []
+    },
+    "includePathPrefixes": {
+      "title": "Include Path Prefixes",
+      "type": "array",
+      "description": "If non-empty, only crawl URLs whose pathname starts with one of these prefixes (for example, /docs).",
+      "editor": "stringList",
+      "default": []
+    },
+    "excludePathPrefixes": {
+      "title": "Exclude Path Prefixes",
+      "type": "array",
+      "description": "Skip URLs whose pathname starts with any of these prefixes (for example, /blog/archive).",
+      "editor": "stringList",
+      "default": []
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in milliseconds.",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 60000,
+      "default": 15000
+    }
+  }
+}

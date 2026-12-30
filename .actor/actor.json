@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "ai-rag-markdown-crawler",
+  "title": "VaultPrompt RAG Markdown & PII-Safe Docs Crawler",
+  "description": "Crawls documentation and websites into clean GFM Markdown and overlapping RAG chunks while optionally redacting API keys, emails, phones, and IDs before vector database ingestion.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
