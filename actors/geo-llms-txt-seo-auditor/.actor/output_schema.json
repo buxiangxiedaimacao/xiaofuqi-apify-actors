@@ -1,0 +1,26 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GEO AI-Search Audit & Generated llms.txt Output",
+  "description": "Site-level and page-level GEO scores, AI crawler robots.txt matrix, and synthesized GENERATED_LLMS.txt.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "GEO Audit Dataset",
+      "description": "Site summary and per-page GEO readiness audit records.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "generatedLlmsTxt": {
+      "type": "string",
+      "title": "Generated llms.txt File",
+      "description": "Deployable Markdown llms.txt synthesized from audited pages and sitemap.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/GENERATED_LLMS.txt"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Site GEO Summary JSON",
+      "description": "Full structured GEO score breakdown and recommendations.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}
