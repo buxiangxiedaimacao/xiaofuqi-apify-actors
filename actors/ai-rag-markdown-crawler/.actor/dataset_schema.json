@@ -1,0 +1,53 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "url",
+          "title",
+          "statusCode",
+          "estimatedTokens",
+          "chunkCount",
+          "piiRedactedCount",
+          "markdown"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "URL",
+            "format": "link"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "statusCode": {
+            "label": "Status",
+            "format": "number"
+          },
+          "estimatedTokens": {
+            "label": "Est. Tokens",
+            "format": "number"
+          },
+          "chunkCount": {
+            "label": "Chunks",
+            "format": "number"
+          },
+          "piiRedactedCount": {
+            "label": "PII Redacted",
+            "format": "number"
+          },
+          "markdown": {
+            "label": "Markdown",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

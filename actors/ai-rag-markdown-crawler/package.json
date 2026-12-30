@@ -1,0 +1,12 @@
+{
+  "name": "ai-rag-markdown-crawler",
+  "version": "1.0.0",
+  "description": "Crawls documentation and websites into clean GFM Markdown and overlapping RAG chunks while optionally redacting API keys, emails, phones, and IDs.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs"
+  }
+}

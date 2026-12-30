@@ -1,0 +1,12 @@
+{
+  "name": "geo-llms-txt-seo-auditor",
+  "version": "1.0.0",
+  "description": "Apify Actor auditing websites for Generative Engine Optimization (GEO), AI bot robots.txt directives, JSON-LD structured data, sitemap coverage, and auto-generated llms.txt files.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "title",
+          "statusCode",
+          "techCount",
+          "morReadinessScore",
+          "publicEmails",
+          "technologiesFlat"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "label": "Domain",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "statusCode": {
+            "label": "Status",
+            "format": "number"
+          },
+          "techCount": {
+            "label": "Tech Count",
+            "format": "number"
+          },
+          "morReadinessScore": {
+            "label": "MoR Score (0-100)",
+            "format": "number"
+          },
+          "publicEmails": {
+            "label": "Public Emails",
+            "format": "array"
+          },
+          "technologiesFlat": {
+            "label": "Technologies",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

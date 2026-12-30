@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-domain-tech-compliance-intel",
+  "title": "B2B Website Tech Stack, MoR Compliance & Contact Intel",
+  "description": "Batch-enriches company domains with 40+ framework, hosting, payment/MoR, and analytics fingerprints, Merchant-of-Record onboarding readiness scores (0-100), and verified public business contacts.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
