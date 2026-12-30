@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "geo-llms-txt-seo-auditor",
+  "title": "GEO AI-Search Readiness Auditor & Auto llms.txt Builder",
+  "description": "Audits websites for Generative Engine Optimization (ChatGPT Search, Claude, Perplexity, Google AI), validates robots.txt AI bot directives, JSON-LD schema, and sitemap coverage, and synthesizes a deployable llms.txt file.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

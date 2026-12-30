@@ -1,0 +1,58 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "GEO Audit Overview",
+      "transformation": {
+        "fields": [
+          "url",
+          "recordType",
+          "title",
+          "pageGeoScore",
+          "jsonLdTypes",
+          "signalToNoisePct",
+          "estimatedTokens",
+          "issuesFlat"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "URL",
+            "format": "link"
+          },
+          "recordType": {
+            "label": "Record Type",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "pageGeoScore": {
+            "label": "GEO Score",
+            "format": "number"
+          },
+          "jsonLdTypes": {
+            "label": "JSON-LD @types",
+            "format": "array"
+          },
+          "signalToNoisePct": {
+            "label": "Signal/Noise %",
+            "format": "number"
+          },
+          "estimatedTokens": {
+            "label": "Est. Tokens",
+            "format": "number"
+          },
+          "issuesFlat": {
+            "label": "Issues",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

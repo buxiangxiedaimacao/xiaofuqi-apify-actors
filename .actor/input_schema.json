@@ -1,0 +1,48 @@
+{
+  "title": "GEO AI-Search Readiness Auditor Input",
+  "description": "Configure the target website, sitemap sampling budget, robots.txt compliance, and automatic llms.txt synthesis.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "siteUrl": {
+      "title": "Site URL",
+      "type": "string",
+      "description": "Target website root URL to audit (http or https). The Actor checks /robots.txt, /llms.txt, /llms-full.txt, /sitemap.xml, the homepage, and sampled sitemap pages.",
+      "editor": "textfield",
+      "default": "https://xiaofuqi.me/"
+    },
+    "maxSamplePages": {
+      "title": "Max Sample Pages",
+      "type": "integer",
+      "description": "Maximum number of sitemap URLs to sample uniformly across path tiers and audit alongside the homepage (1 to 50).",
+      "editor": "number",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "generateLlmsTxt": {
+      "title": "Generate llms.txt",
+      "type": "boolean",
+      "description": "When enabled, synthesizes a deployable llms.txt Markdown index following llmstxt.org conventions and stores it as GENERATED_LLMS.txt in the Key-Value Store.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "When enabled, skips fetching pages disallowed for general crawlers in the target site's robots.txt while still reporting all AI bot directives.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in milliseconds.",
+      "editor": "number",
+      "default": 15000,
+      "minimum": 1000,
+      "maximum": 60000
+    }
+  },
+  "required": ["siteUrl"]
+}
