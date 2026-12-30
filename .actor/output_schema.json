@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "RAG Markdown & PII-Redacted Chunks Output",
+  "description": "Cleaned GFM Markdown documents, heading-chunked RAG segments, and run summary.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Markdown & RAG Chunks Dataset",
+      "description": "Crawled pages converted to clean GFM Markdown and overlapping RAG chunks.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Crawl & Redaction Summary",
+      "description": "Run statistics and PII redaction counts stored in Key-Value Store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}
