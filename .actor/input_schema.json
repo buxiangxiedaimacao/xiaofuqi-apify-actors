@@ -10,6 +10,9 @@
       "editor": "stringList",
       "default": [
         "https://xiaofuqi.me"
+      ],
+      "prefill": [
+        "https://xiaofuqi.me"
       ]
     },
     "probeStandardPaths": {
