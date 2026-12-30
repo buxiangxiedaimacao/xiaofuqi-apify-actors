@@ -1,7 +1,7 @@
 {
   "actorOutputSchemaVersion": 1,
   "title": "RAG Markdown & PII-Redacted Chunks Output",
-  "description": "Cleaned GFM Markdown documents, heading-chunked RAG segments, and run summary.",
+  "description": "Cleaned GFM Markdown documents, heading-chunked RAG segments, merged corpus file, and run summary.",
   "type": "object",
   "properties": {
     "results": {
@@ -9,6 +9,12 @@
       "title": "Markdown & RAG Chunks Dataset",
       "description": "Crawled pages converted to clean GFM Markdown and overlapping RAG chunks.",
       "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "ragCorpus": {
+      "type": "string",
+      "title": "Merged RAG Corpus Markdown",
+      "description": "Combined Markdown corpus stored in Key-Value Store as RAG_CORPUS.md.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RAG_CORPUS.md"
     },
     "summary": {
       "type": "string",
